@@ -12,6 +12,7 @@ public class Main {
         int opcionMenu;
 
         do {
+            // Menú principal
             out.println("\n===== MENÚ PRINCIPAL =====");
             out.println("1. Crear y llenar arreglo de palabras");
             out.println("2. Ordenar arreglo (Selección, Inserción, Burbuja, Mezcla, Rápido)");
@@ -23,6 +24,7 @@ public class Main {
 
             switch (opcionMenu) {
                 case 1:
+                    // Creación del arreglo
                     out.print("Ingrese el tamaño del arreglo: ");
                     int tamano = Integer.parseInt(in.readLine());
                     arregloPalabras = new String[tamano];
@@ -35,6 +37,7 @@ public class Main {
                     break;
 
                 case 2:
+                    // Submenú para seleccionar el metodo de ordenamiento
                     if (!arregloCreado) {
                         out.println("Primero debe crear el arreglo (opción 1).");
                         break;
@@ -49,28 +52,18 @@ public class Main {
                     int metodo = Integer.parseInt(in.readLine());
 
                     switch (metodo) {
-                        case 1:
-                            ordenarSeleccion(arregloPalabras);
-                            break;
-                        case 2:
-                            ordenarInsercion(arregloPalabras);
-                            break;
-                        case 3:
-                            ordenarBurbuja(arregloPalabras);
-                            break;
-                        case 4:
-                            ordenarMezcla(arregloPalabras, 0, arregloPalabras.length - 1);
-                            break;
-                        case 5:
-                            ordenarRapido(arregloPalabras, 0, arregloPalabras.length - 1);
-                            break;
-                        default:
-                            out.println("Opción inválida.");
+                        case 1: ordenarSeleccion(arregloPalabras); break;
+                        case 2: ordenarInsercion(arregloPalabras); break;
+                        case 3: ordenarBurbuja(arregloPalabras); break;
+                        case 4: ordenarMezcla(arregloPalabras, 0, arregloPalabras.length - 1); break;
+                        case 5: ordenarRapido(arregloPalabras, 0, arregloPalabras.length - 1); break;
+                        default: out.println("Opción inválida.");
                     }
                     out.println("Arreglo ordenado correctamente.");
                     break;
 
                 case 3:
+                    // Ejecución de búsqueda binaria
                     if (!arregloCreado) {
                         out.println("Debe crear y ordenar el arreglo primero.");
                         break;
@@ -81,10 +74,11 @@ public class Main {
                     if (posicion == -1)
                         out.println("Palabra no encontrada.");
                     else
-                        out.println("Palabra encontrada en la posición " + (posicion+1));
+                        out.println("Palabra encontrada en la posición " + (posicion + 1));
                     break;
 
                 case 4:
+                    // Mostrar el contenido del arreglo actual
                     if (!arregloCreado) {
                         out.println("No hay arreglo cargado.");
                     } else {
@@ -107,7 +101,10 @@ public class Main {
 
     // ---------- ALGORITMOS DE ORDENAMIENTO ----------
 
-    // SELECCIÓN - O(n²)
+    /**
+     * Ordenamiento por Selección - Complejidad: O(n²)
+     * Busca el menor elemento en cada pasada y lo coloca al inicio.
+     */
     public static void ordenarSeleccion(String[] arreglo) {
         for (int i = 0; i < arreglo.length - 1; i++) {
             int indiceMinimo = i;
@@ -122,7 +119,10 @@ public class Main {
         }
     }
 
-    // INSERCIÓN - O(n²)
+    /**
+     * Ordenamiento por Inserción - Complejidad: O(n²)
+     * Inserta cada elemento en su posición correcta dentro del subarreglo ordenado.
+     */
     public static void ordenarInsercion(String[] arreglo) {
         for (int i = 1; i < arreglo.length; i++) {
             String valorActual = arreglo[i];
@@ -135,7 +135,10 @@ public class Main {
         }
     }
 
-    // BURBUJA - O(n²)
+    /**
+     * Ordenamiento Burbuja - Complejidad: O(n²)
+     * Intercambia elementos adyacentes si están en el orden incorrecto.
+     */
     public static void ordenarBurbuja(String[] arreglo) {
         for (int i = 0; i < arreglo.length - 1; i++) {
             for (int j = 0; j < arreglo.length - i - 1; j++) {
@@ -148,7 +151,10 @@ public class Main {
         }
     }
 
-    // MEZCLA (MERGE SORT) - O(n log n)
+    /**
+     * Ordenamiento por Mezcla (Merge Sort) - Complejidad: O(n log n)
+     * Divide el arreglo en mitades, las ordena y luego las combina.
+     */
     public static void ordenarMezcla(String[] arreglo, int izquierda, int derecha) {
         if (izquierda < derecha) {
             int medio = (izquierda + derecha) / 2;
@@ -158,6 +164,7 @@ public class Main {
         }
     }
 
+    // Subrutina auxiliar para Merge Sort
     private static void combinarSubarreglos(String[] arreglo, int izquierda, int medio, int derecha) {
         int tamanoIzquierda = medio - izquierda + 1;
         int tamanoDerecha = derecha - medio;
@@ -183,7 +190,10 @@ public class Main {
         while (j < tamanoDerecha) arreglo[k++] = subDerecha[j++];
     }
 
-    // RÁPIDO (QUICK SORT) - O(n log n)
+    /**
+     * Ordenamiento Rápido (Quick Sort) - Complejidad promedio: O(n log n)
+     * Usa un pivote para dividir el arreglo en subarreglos menores y mayores.
+     */
     public static void ordenarRapido(String[] arreglo, int inicio, int fin) {
         if (inicio < fin) {
             int indicePivote = dividirArreglo(arreglo, inicio, fin);
@@ -192,6 +202,7 @@ public class Main {
         }
     }
 
+    // Subrutina auxiliar de Quick Sort
     private static int dividirArreglo(String[] arreglo, int inicio, int fin) {
         String pivote = arreglo[fin];
         int indiceMenor = inicio - 1;
@@ -209,7 +220,11 @@ public class Main {
         return indiceMenor + 1;
     }
 
-    // ---------- BÚSQUEDA BINARIA - O(log n) ----------
+    // ---------- BÚSQUEDA BINARIA ----------
+    /**
+     * Búsqueda Binaria - Complejidad: O(log n)
+     * Localiza una palabra dentro del arreglo ordenado comparando mitades sucesivas.
+     */
     public static int busquedaBinaria(String[] arreglo, String palabraBuscada) {
         int indiceIzquierdo = 0;
         int indiceDerecho = arreglo.length - 1;
